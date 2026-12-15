@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>本机翻译 · NanoTranslate</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="identity"><h1><img src="mark.svg" width="36" height="36" alt="">NanoTranslate</h1>
+ <span id="status" role="status" data-state="wait">连接中</span></div>
+ <div class="tools">
+   <button class="plain" data-open="plugin" title="接入沉浸式翻译" aria-label="接入沉浸式翻译"><svg class="icon i-puzzle" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h5a2.8 2.8 0 1 1 5.6 0H19v4.4a2.8 2.8 0 1 1 0 5.6v5H14a2.6 2.6 0 1 0-5 0H4v-5a2.6 2.6 0 1 0 0-5Z"/></svg><span>沉浸式翻译</span></button>
+   <i class="sep"></i>
+   <button class="square" data-open="help" title="使用帮助" aria-label="使用帮助"><svg class="icon i-help" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 12A9.5 9.5 0 1 1 2.5 12a9.5 9.5 0 1 1 19 0ZM9 9.2a3 3 0 1 1 4.4 2.65c-.88.45-1.4.87-1.4 1.95M12 17v.1"/></svg></button>
+   <button class="square" id="theme" aria-label="切换深浅色主题"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.8A9 9 0 0 1 9.2 3.5 9 9 0 1 0 20.5 14.8Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <div id="connection" class="alert" hidden><span id="notice" role="alert"></span><button id="retry">立即重连</button></div>
+ <div class="bar">
+  <div class="services" role="radiogroup" aria-label="翻译服务，选择指定模型即为手动模式">
+   <label title="逐段选择翻译服务"><input type="radio" id="auto" name="route" value="auto" checked><span><svg class="icon i-auto" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7L12 3Z"/></svg>自动路由</span></label>
+   <label title="手动指定 Chrome Translator"><input type="radio" id="native" name="route" value="native"><span><svg class="icon i-langs" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h12M9 2v3m4 0c-.7 5.5-4.7 10-10 12m2-9c1.1 3 3.1 5.3 6 7M12 21l4.5-11L21 21m-7.5-3.5h6"/></svg>Chrome Translator</span></label>
+   <label title="手动指定 Gemini Nano"><input type="radio" id="nano" name="route" value="nano"><span><svg class="icon i-spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1.2Q13 11 22.8 12 13 13 12 22.8 11 13 1.2 12 11 11 12 1.2Z"/></svg>Gemini Nano</span></label>
+  </div>
+  <div class="settings">
+   <button class="plain" data-open="rules" title="查看路由规则"><svg class="icon i-fork" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6v9q0 3 3 3h11M5 11h8q3 0 3-3V4m-3 3 3-3 3 3m-3 8 3 3-3 3M7 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg>路由规则<span id="routeLabel" hidden></span></button>
+   <button class="plain" data-open="models" title="查看模型与语言包"><svg class="icon i-box" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6.5 12 2l8 4.5v10.8L12 22l-8-4.7ZM4 6.5l8 4.7 8-4.7M12 11.2V22M8 4.4l8 4.6"/></svg>模型与语言包<span id="availability" class="sr"></span></button>
+  </div>
+ </div>
+ <section class="translator" aria-label="本机翻译">
+  <div class="head">
+    <button id="type" class="square" popovertarget="fonts" aria-label="调整正文字号" title="调整正文字号">Aa</button>
+    <div class="languages">
+     <select hidden id="source" aria-label="原文语言"></select>
+     <select hidden id="target" aria-label="目标语言"></select>
+     <button id="pickSource" class="pick plain" data-lang="source" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Zm-19 0h19M12 2.5c-5.4 5.2-5.4 13.8 0 19 5.4-5.2 5.4-13.8 0-19Z"/></svg><span>自动识别</span><svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+     <button class="square" id="reverse" title="交换语言和文本" aria-label="交换语言和文本"><svg class="icon i-updown" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h17l-4.5-4.5M21 16H4l4.5 4.5"/></svg></button>
+     <button id="pickTarget" class="pick plain" data-lang="target" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false"><span>简体中文</span><svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <button id="expand" class="square" title="专注模式" aria-label="专注模式" aria-pressed="false"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><svg class="icon i-shrink" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m-6 16v-5H4m11 5v-5h5"/></svg></button>
+  </div>
+  <div class="panes">
+   <div class="pane editor">
+    <div class="paper">
+     <textarea id="input" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="3000" dir="auto" placeholder="输入或粘贴文本…" aria-label="需要翻译的文本"></textarea>
+     <button class="square" id="clear" title="清空文本" aria-label="清空文本" hidden><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+     <div class="insert"><button id="paste"><svg class="icon i-paste" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v14q0 2 2 2h12q2 0 2-2V6q0-2-2-2h-2M8 4a2 2 0 0 1 2-2h4q2 0 2 2v2H8V4ZM8 11h8m-8 5h5"/></svg>粘贴文本</button><button id="sample" class="plain"><svg class="icon i-sheet" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6q-1.5 0-1.5 1.5v17Q4.5 22 6 22h12q1.5 0 1.5-1.5V8Zm0 0v6h5.5M8.5 12h7m-7 4H14"/></svg>试用示例</button></div>
+    </div>
+    <div class="actions">
+     <span id="length">0 / 3,000</span>
+     <button class="primary" id="translate" title="按 ⌘ Enter 翻译" aria-keyshortcuts="Meta+Enter Control+Enter" disabled><span>翻译</span><kbd>⌘<svg class="icon i-return" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5v8H4m5-5-5 5 5 5"/></svg></kbd></button>
+    </div>
+   </div>
+   <div class="pane result" id="result" data-view="empty">
+    <canvas id="lake" aria-hidden="true" width="1480" height="700"></canvas>
+    <div class="paper" aria-live="polite">
+     <span id="empty">译文</span>
+     <div id="translated" tabindex="0" dir="auto" hidden></div>
+     <div id="loading" hidden><span class="spinner"></span><span id="step">正在翻译</span></div>
+     <div id="problem" hidden><p id="reason"></p><button data-open="models">查看模型与语言包</button></div>
+    </div>
+    <div class="actions">
+      <span id="meta"></span>
+      <button class="plain" id="copyText" disabled><svg class="icon i-copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11q0 2 1.5 2"/></svg><span>复制译文</span><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div class="mini" id="fonts" popover aria-label="调整字号">
+    <h3>正文字号</h3>
+    <div class="steps"><button data-zoom="-1" aria-label="减小字号"><svg class="icon i-minus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="currentSize" aria-live="polite">20 px</output><button data-zoom="1" aria-label="增大字号"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+    <button id="defaultFont" class="plain">恢复默认字号</button>
+  </div>
+  <div class="mini" id="picker" popover role="dialog" aria-labelledby="langTitle">
+    <h3 id="langTitle" class="sr">选择语言</h3>
+    <label class="search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input id="search" type="search" placeholder="搜索语言或简码" autocomplete="off" role="combobox" aria-autocomplete="list" aria-label="搜索语言" aria-controls="matches" aria-expanded="true" autofocus></label>
+    <div id="matches" role="listbox" aria-label="可选语言"></div>
+    <p id="noMatch" hidden>没有匹配的语言</p>
+  </div>
+ </section>
+ <div id="jobNotice" class="alert" hidden><span id="jobMessage" role="status"></span><button id="suggest" data-open="models">语言包</button><button id="dismiss" class="square" aria-label="关闭提示"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <section class="activity" aria-label="最近翻译">
+   <div class="rowhead">
+    <button id="historyToggle" aria-expanded="true" aria-controls="records" class="plain"><svg class="icon i-history" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h5m4-4v5l3.5 2"/></svg><span>最近翻译</span><span id="count">本页 0 段</span><svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <span id="blank">暂无记录</span>
+    <button class="plain" id="discard" title="清空本页记录，不影响计数" aria-label="清空记录" hidden><svg class="icon i-bin" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>清空</button>
+   </div>
+   <div id="records" role="list" aria-label="最近的翻译请求" hidden></div>
+ </section>
+ <footer><span><svg class="icon i-shield" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5ZM8.5 11.5l2.3 2.3 4.7-5"/></svg>仅在本机处理<span class="footHint">，请保持此页和终端打开</span></span><button class="plain" data-open="help" aria-label="使用帮助">使用帮助<svg class="icon i-corner" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></svg></button></footer>
+</main>
+<dialog id="plugin" aria-labelledby="pluginTitle">
+ <div class="rowhead"><h2 id="pluginTitle"><svg class="icon i-puzzle" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h5a2.8 2.8 0 1 1 5.6 0H19v4.4a2.8 2.8 0 1 1 0 5.6v5H14a2.6 2.6 0 1 0-5 0H4v-5a2.6 2.6 0 1 0 0-5Z"/></svg>接入沉浸式翻译</h2><button data-close class="square" aria-label="关闭"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <label class="stack">接口地址类型<span class="select-field"><select id="routeAddress">
+  <option value="">跟随控制页（原地址）</option><option value="/auto">始终自动路由</option>
+  <option value="/native">仅 Chrome Translator</option><option value="/nano">仅 Gemini Nano</option>
+ </select><svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></label>
+ <p id="addressHint"></p>
+ <div class="address"><input aria-label="本机接口地址" type="password" autocomplete="off" readonly id="url" value="API_URL"><button id="copy" class="primary"><svg class="icon i-copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11q0 2 1.5 2"/></svg><span>复制地址</span></button></div>
+ <p id="copied" role="status"></p>
+ <h3>首次连接</h3>
+ <ol><li>在沉浸式翻译的开发者模式中启用 Beta 特性。</li><li>进入「翻译服务」，选择「自定义接口翻译」，粘贴地址并保存。</li><li>建议每批 1 段，并发 1，超时 60 秒。可用新段落测试，避免读到插件缓存。</li></ol>
+</dialog>
+<dialog id="models" aria-labelledby="modelTitle">
+ <div class="rowhead"><h2 id="modelTitle"><svg class="icon i-box" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6.5 12 2l8 4.5v10.8L12 22l-8-4.7ZM4 6.5l8 4.7 8-4.7M12 11.2V22M8 4.4l8 4.6"/></svg>模型与语言包</h2><button data-close class="square" aria-label="关闭"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="infoLine">Gemini Nano<span id="modelState">检查中…</span><button id="getNano" hidden>准备模型</button></div><p id="nanoNote" hidden></p>
+ <div class="infoLine">原文语言识别<span id="detector">检查中…</span><button id="detect" hidden>启用识别</button></div>
+ <h3>Chrome Translator</h3>
+ <p>选择要准备的语言方向。首次下载需要联网，这里的选择不改变插件的翻译方向。</p>
+ <div class="pair"><span class="select-field"><select id="from" aria-label="语言包原文"></select><svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><button id="swap" class="square" title="交换" aria-label="交换语言包方向"><svg class="icon i-updown" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h17l-4.5-4.5M21 16H4l4.5 4.5"/></svg></button><span class="select-field"><select id="to" aria-label="语言包译文"></select><svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div>
+ <p id="pack" role="status"></p><progress id="progress" max="1" hidden></progress>
+ <button id="prepare" class="primary">准备此方向</button>
+</dialog>
+<dialog id="rules" aria-labelledby="rulesTitle">
+ <div class="rowhead"><h2 id="rulesTitle"><svg class="icon i-fork" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6v9q0 3 3 3h11M5 11h8q3 0 3-3V4m-3 3 3-3 3 3m-3 8 3 3-3 3M7 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg>路由规则</h2><button data-close class="square" aria-label="关闭"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <p id="policy"></p>
+ <h3>自动路由的首选服务</h3>
+ <div class="infoLine">英语 → 简体中文<span>Chrome Translator</span></div>
+ <div class="infoLine">简体中文 → 英语<span>Gemini Nano</span></div>
+ <div class="infoLine">简体中文 ↔ 日语<span>Gemini Nano</span></div>
+ <div class="infoLine">其他可用方向<span>Chrome Translator</span></div>
+ <p>自动模式逐段选择。首选服务不可用或翻译失败时，会尝试另一项支持该语言的服务。相同语言、网址和纯数字保留原文。</p>
+ <p>手动指定的服务只用于支持的方向。Gemini Nano 在本服务中限于中、英、日、德、法、西班牙语之间的翻译。</p>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="rowhead"><h2 id="helpTitle"><svg class="icon i-help" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 12A9.5 9.5 0 1 1 2.5 12a9.5 9.5 0 1 1 19 0ZM9 9.2a3 3 0 1 1 4.4 2.65c-.88.45-1.4.87-1.4 1.95M12 17v.1"/></svg>使用帮助</h2><button data-close class="square" aria-label="关闭"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <h3>翻译文本</h3>
+ <p>点击语言名搜索并切换语言，按 ⌘ Enter 翻译。左上角 Aa 调整字号，右上角可进入专注模式，按 Esc 返回。点击中间的双向箭头，可以用译文反向翻译。首次加载 Gemini Nano 可能需要几十秒。</p>
+ <h3>切换服务</h3>
+ <p>选择「自动路由」让系统逐段判断，或直接点选一项服务。选择会自动保存，从下一批开始生效。使用固定地址的插件不受影响。</p>
+ <h3>隐私与连接</h3>
+ <p>本页只在内存中保留最近的请求信息，不记录插件的原文和译文。服务仅允许本机连接。临时断连时会自动重试，若已退出服务，请重新打开 NanoTranslate.command 并使用新页面。</p>
+ <div class="helpLinks"><button data-open="plugin">连接沉浸式翻译</button><button data-open="models">管理语言包</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="routing.js"></script><script src="engines.js"></script><script src="policy.js"></script><script src="desk.js"></script><script src="nano.js"></script>
+</body></html>

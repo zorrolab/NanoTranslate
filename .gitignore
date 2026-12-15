@@ -1,0 +1,11 @@
+# Generated locally. The API URL includes this key.
+.nano-local-key*
+.next-*
+.env
+.env.*
+*.log
+*.zip
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
