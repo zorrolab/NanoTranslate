@@ -1,0 +1,370 @@
+@media (max-width: 960px) {
+  .wrap {
+    width: calc(100% - 64px);
+  }
+  .bar {
+    margin: 32px 0 18px;
+  }
+  .services span {
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .settings {
+    gap: 2px;
+  }
+  .settings .plain {
+    padding: 0 6px;
+  }
+  .record {
+    grid-template-columns: 80px 70px minmax(120px, 1.1fr) minmax(125px, 1fr) 68px;
+    font-size: 13px;
+  }
+  .pane {
+    padding: 22px 23px 20px;
+  }
+  .paper {
+    min-height: clamp(180px, 24vh, 250px);
+  }
+  #lake {
+    height: min(68%, 223px);
+    bottom: 33px;
+  }
+}
+@media (max-width: 820px) {
+  .services span {
+    padding: 0 9px;
+  }
+  .services span .icon {
+    height: 16px;
+    width: 16px;
+  }
+  .settings .plain {
+    gap: 5px;
+  }
+  .settings .icon {
+    height: 16px;
+    width: 16px;
+  }
+  .languages {
+    column-gap: 20px;
+  }
+}
+@media (max-width: 744px) {
+  .wrap,
+  .focus .wrap {
+    width: calc(100% - 36px);
+  }
+  .top {
+    height: 66px;
+  }
+  .identity {
+    gap: 13px;
+  }
+  h1 {
+    font-size: 18px;
+    gap: 6px;
+  }
+  h1 img {
+    width: 28px;
+    height: 28px;
+  }
+  #status {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .tools {
+    gap: 1px;
+  }
+  .tools .plain span,
+  .sep,
+  .tools [data-open='help'] {
+    display: none;
+  }
+  .tools .plain {
+    width: 36px;
+    padding: 0;
+  }
+  .bar {
+    margin: 20px 0 14px;
+  }
+  .services {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .services label {
+    flex: auto;
+  }
+  .services span {
+    font-size: 13px;
+    height: 44px;
+    padding: 0 6px;
+  }
+  .settings {
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 0;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  .bar {
+    display: contents;
+  }
+  .services {
+    order: 0;
+    margin: 18px 0 12px;
+  }
+  .settings {
+    order: 2;
+    margin: 8px 0 0;
+  }
+  .settings .plain {
+    min-height: 44px;
+    gap: 7px;
+  }
+  .translator {
+    border-radius: 18px;
+    order: 1;
+  }
+  .activity {
+    order: 4;
+    margin: 15px 0 0;
+    min-height: 52px;
+  }
+  .alert {
+    order: 3;
+  }
+  #connection {
+    order: -1;
+  }
+  footer {
+    order: 5;
+  }
+  .head {
+    padding: 7px 9px;
+    gap: 2px;
+  }
+  .languages {
+    column-gap: 7px;
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+  }
+  .head .square,
+  .head .pick {
+    height: 44px;
+  }
+  .head > .square {
+    position: relative;
+  }
+  .head > .square:after,
+  .tools .square:after {
+    content: '';
+    position: absolute;
+    inset: 0 -4px;
+  }
+  .tools .square {
+    position: relative;
+  }
+  #reverse {
+    height: 36px;
+    width: 36px;
+  }
+  .pick.plain {
+    font-size: 14px;
+    padding: 0 5px;
+    gap: 4px;
+  }
+  .pick .i-globe {
+    display: none;
+  }
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pane {
+    padding: 20px 20px 14px;
+    gap: 10px;
+  }
+  .paper {
+    min-height: 141px;
+  }
+  .result .paper {
+    min-height: 119px;
+  }
+  .result {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  #lake {
+    height: min(91%, 210px);
+    bottom: 6px;
+  }
+  #translate {
+    height: 41px;
+    min-height: 41px;
+    min-width: 78px;
+    padding: 0 18px;
+  }
+  #translate kbd {
+    display: none;
+  }
+  .insert button {
+    height: 40px;
+  }
+  .actions {
+    min-height: 41px;
+  }
+  .record {
+    height: 64px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  #records {
+    max-height: 256px;
+  }
+  .record .via {
+    display: none;
+  }
+  .record time {
+    grid-row: 2;
+    font-size: 12px;
+  }
+  .record time::after {
+    content: ' · ' attr(data-via);
+  }
+  .record small {
+    font-size: 12px;
+  }
+  .record strong {
+    justify-self: end;
+  }
+  #historyToggle {
+    font-size: 15px;
+    gap: 7px;
+  }
+  footer {
+    padding-top: 10px;
+    font-size: 12px;
+  }
+  .footHint {
+    display: none;
+  }
+  .focus .paper,
+  .focus .result .paper {
+    min-height: max(151px, calc(50dvh - 175px));
+  }
+  .focus .settings {
+    display: none;
+  }
+  .alert {
+    padding: 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  dialog {
+    padding: 18px;
+  }
+  dialog h2 {
+    font-size: 18px;
+  }
+  #matches [role='option'] {
+    min-height: 44px;
+  }
+}
+@media (max-width: 560px) {
+  .services .icon {
+    display: none;
+  }
+  .services span {
+    font-size: clamp(11.5px, 3.36vw, 14px);
+    padding: 0 5px;
+  }
+  .paper,
+  #empty,
+  #input::placeholder {
+    font-size: var(--size);
+  }
+}
+@media (max-width: 374px) {
+  h1 {
+    font-size: 16px;
+  }
+  .services span {
+    padding-inline: 3px;
+  }
+  .head {
+    padding-inline: 5px;
+  }
+  .head .square {
+    width: 32px;
+  }
+  .languages {
+    gap: 2px;
+  }
+  .pick.plain {
+    padding: 0 2px;
+    font-size: 13px;
+  }
+  #count {
+    font-size: 12px;
+  }
+  #status {
+    font-size: 11px;
+  }
+  .tools {
+    gap: 0;
+  }
+  .tools .plain,
+  .tools button.square {
+    width: 32px;
+  }
+  .pane {
+    padding-inline: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* On wide screens the longer column sets the reading height. */
+@media (min-width: 745px) {
+  body:not(.focus) .paper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex-basis: auto;
+    transition: min-height 0.22s ease;
+  }
+  body:not(.focus) .panes:has(#result[data-view='translated']) .paper {
+    min-height: clamp(140px, 18dvh, 212px);
+  }
+  body:not(.focus) :is(#input, #translated) {
+    position: relative;
+    inset: auto;
+    height: auto;
+    align-self: stretch;
+    min-height: 0;
+    max-height: clamp(280px, 46dvh, 470px);
+    field-sizing: content;
+  }
+  body:not(.focus) #loading {
+    align-self: start;
+  }
+}
+@media (min-width: 745px) and (max-height: 760px) {
+  .top {
+    height: 68px;
+  }
+  .bar {
+    margin: 24px 0 14px;
+  }
+  .activity {
+    margin-top: 20px;
+  }
+}

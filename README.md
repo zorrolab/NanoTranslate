@@ -1,6 +1,6 @@
 # NanoTranslate
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [MIT 许可证](LICENSE)
 
 在 Mac 上用 Chrome 内置的 **Translator** 和 **Gemini Nano** 翻译文字。你可以在双栏页面对照原文和译文，也可以把本机接口接入沉浸式翻译。两个入口共用相同的模型选择规则。
 
@@ -9,13 +9,13 @@
   <img src="docs/images/desktop-light.png" alt="NanoTranslate 双栏翻译页，包含自动路由、手动选模、语言切换与最近翻译" width="100%">
 </picture>
 
-[快速开始](#快速开始) · [接入沉浸式翻译](#接入沉浸式翻译) · [模型选择](#模型选择) · [本机 API](#本机-api) · [常见问题](#常见问题)
+[快速开始](#快速开始) · [接入沉浸式翻译](#接入沉浸式翻译) · [模型选择](#模型选择) · [本机 API](#本机-api) · [常见问题](#常见问题) · [代码结构](#代码结构)
 
 ## 快速开始
 
-需要 macOS、桌面版 Google Chrome 和 Python 3。Python 只用标准库。运行翻译无需 Node.js、云端 API 密钥或额外的 Python 包。界面为简体中文。
+需要 macOS、桌面版 Google Chrome 和 Python 3.9 或更新版本。Python 只用标准库。运行翻译无需 Node.js、云端 API 密钥或额外的 Python 包。界面为简体中文。
 
-**下载运行** · [下载源码 ZIP](https://github.com/zorrolab/NanoTranslate/archive/refs/heads/main.zip)，解压到可写目录，双击 `NanoTranslate.command`。请保留同目录的网页和脚本文件。
+**下载运行** · [下载源码 ZIP](https://github.com/zorrolab/NanoTranslate/archive/refs/heads/main.zip)，解压到可写目录，双击 `NanoTranslate.command`。请将启动器与 `server/`、`web/` 两个目录放在一起。
 
 **终端运行** · 如果双击无法启动，可以在解压目录执行最后一行。也可从头克隆运行。
 
@@ -30,7 +30,7 @@ python3 NanoTranslate.command
 3. 选择「自动路由」，点击「试用示例」，按 **⌘ Enter**。译文下方会显示实际使用的服务和耗时。
 4. 在终端按 **Control + C** 停止服务。下次启动请使用新打开的页面。
 
-点击语言名可按中文、英文或简码搜索。**Aa** 调整字号，右上角的展开按钮进入专注模式，**Esc** 返回。更多操作见[使用说明](使用说明.md)。
+点击语言名可按中文、英文或简码搜索。**Aa** 调整字号，右上角的展开按钮进入专注模式，**Esc** 返回。更多操作见[使用说明](docs/使用说明.md)。
 
 > Chrome 的 [Translator API](https://developer.chrome.com/docs/ai/translator-api) 和 [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) 有各自的可用条件。可以单独使用一个已就绪的服务。模型就绪后翻译在本机完成，仓库不包含模型权重或语言包。
 
@@ -119,12 +119,38 @@ PY
 | 返回 429、503 或 504 | 排队或翻译中的请求 | 中 | 降低并发、缩短段落，确认模型就绪且标签页保持运行 |
 | 网页仍显示旧译文 | 已翻译过的网页 | 低 | 用未缓存的段落复测。更换模型不会自动重译已有内容 |
 
-## 开发与测试
+## 代码结构
 
-[启动器](NanoTranslate.command) 提供 HTTP 接口和队列。[语言识别](routing.js)、[选模规则](policy.js)与[模型调用](engines.js)相互独立。[页面控制](desk.js)负责交互，[请求处理](nano.js)负责从队列取任务并返回译文。
+[启动器](NanoTranslate.command) 调用 [server/app.py](server/app.py) 启动服务并打开 Chrome。浏览器从 [web/src/main.js](web/src/main.js) 加载原生 ES modules，无需打包。
 
-安装 Node.js 20 或更新版本后，可运行离线测试。测试覆盖语言别名、路由顺序、原文保留和占位符校验。真实模型的运行效果请用上面的示例验证。
+| 目录 | 内容 |
+| --- | --- |
+| [server/](server/) | `http.py` 处理请求与页面资源，`protocol.py` 校验翻译参数及返回值，`relay.py` 管理任务队列和超时 |
+| [web/src/translation/](web/src/translation/) | `languages.js` 识别语言，`policy.js` 选择模型，`engines.js` 调用 Chrome 内置 API |
+| [web/src/ui/](web/src/ui/) | 编辑器、语言选择、模型准备、主题与翻译记录 |
+| [web/styles/](web/styles/) 和 [web/assets/](web/assets/) | 页面样式与图标，样式加载顺序见 [index.html](web/index.html) |
+| [tests/](tests/) | 语言和路由测试、Python 接口测试 |
+| [docs/](docs/) | 使用说明和界面截图 |
+
+查看一批翻译请求时，可以从 [worker.js](web/src/worker.js) 的 `processJob` 读起。每段文字交给 [policy.js](web/src/translation/policy.js) 的 `translate` 处理，模型顺序由 `plan` 决定。
+
+## 测试与格式化
+
+在项目根目录运行 `npm test`，需要 Node.js 20 或更新版本和 Python 3.9 或更新版本。测试使用模拟的 Chrome API、临时密钥和随机本机端口，运行时无需下载模型。也可以分开运行两组测试。
 
 ```sh
-node --test tests/routing.test.cjs
+node --test tests/routing.test.js
+python3 -m unittest discover -s tests -v
 ```
+
+开发时使用 Prettier 格式化网页代码，使用 Ruff 格式化 Python。安装 [uv](https://docs.astral.sh/uv/) 后执行以下命令。`npm ci` 安装 Prettier，`uvx` 首次运行时下载 Ruff。
+
+```sh
+npm ci
+npm run format:check
+npm run format
+```
+
+## 许可证
+
+NanoTranslate 源码采用 [MIT 许可证](LICENSE)，© 2026 zorrolab。Chrome、模型和语言包由浏览器提供，仓库不包含这些组件。

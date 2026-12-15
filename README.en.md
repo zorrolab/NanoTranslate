@@ -1,6 +1,6 @@
 # NanoTranslate
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [MIT License](LICENSE)
 
 Translate text on your Mac using **Chrome Translator** and **Gemini Nano**. Read the source and translation side by side, or connect Immersive Translate to the same local service. Both use the same routing rules.
 
@@ -9,13 +9,13 @@ Translate text on your Mac using **Chrome Translator** and **Gemini Nano**. Read
   <img src="docs/images/desktop-light.png" alt="NanoTranslate with two text panes, engine controls, a language picker and recent activity" width="100%">
 </picture>
 
-[Quick start](#quick-start) · [Immersive Translate](#immersive-translate) · [Engine selection](#engine-selection) · [Local API](#local-api) · [Troubleshooting](#troubleshooting)
+[Quick start](#quick-start) · [Immersive Translate](#immersive-translate) · [Engine selection](#engine-selection) · [Local API](#local-api) · [Troubleshooting](#troubleshooting) · [Code layout](#code-layout)
 
 ## Quick start
 
-You need macOS, desktop Google Chrome and Python 3. The launcher uses the Python standard library. No build step, Node.js installation or cloud API key is required to translate. The interface is in Simplified Chinese, so this guide includes the labels you will see on screen.
+You need macOS, desktop Google Chrome and Python 3.9 or later. The launcher uses the Python standard library. No build step, Node.js installation or cloud API key is required to translate. The interface is in Simplified Chinese, so this guide includes the labels you will see on screen.
 
-**Download** · [Download the source ZIP](https://github.com/zorrolab/NanoTranslate/archive/refs/heads/main.zip), extract it to a writable directory and double-click `NanoTranslate.command`. Keep the launcher, web page and scripts together.
+**Download** · [Download the source ZIP](https://github.com/zorrolab/NanoTranslate/archive/refs/heads/main.zip), extract it to a writable directory and double-click `NanoTranslate.command`. Keep `server/` and `web/` next to the launcher.
 
 **Terminal** · If double-clicking does not start the app, run the last command in the extracted directory. To clone the repository and start from scratch, run all three commands.
 
@@ -119,12 +119,38 @@ Immersive Translate or the web page sends a request → Python queues it locally
 | HTTP 429, 503 or 504 | Queued or active requests | Medium | Reduce concurrency and batch size. Check that the model is ready and the Chrome tab is running |
 | A page still shows an old translation | Previously translated pages | Low | Try an uncached paragraph. Changing engines does not automatically translate existing content again |
 
-## Development and tests
+## Code layout
 
-The [launcher](NanoTranslate.command) serves HTTP requests and manages the queue. [Language detection](routing.js), [routing policy](policy.js) and [engine adapters](engines.js) are separate modules. [The editor](desk.js) handles interaction and [the worker](nano.js) processes queued requests.
+The [launcher](NanoTranslate.command) calls [server/app.py](server/app.py) to start the service and open Chrome. The browser loads native ES modules from [web/src/main.js](web/src/main.js) without a build step.
 
-Use Node.js 20 or newer to run the offline tests. They cover language aliases, engine selection, unchanged text and placeholder preservation. Use the API example above to test actual Chrome inference.
+| Directory | Contents |
+| --- | --- |
+| [server/](server/) | `http.py` serves the page and API, `protocol.py` validates requests and responses, and `relay.py` manages queued jobs and timeouts |
+| [web/src/translation/](web/src/translation/) | `languages.js` detects languages, `policy.js` selects engines, and `engines.js` calls Chrome’s built-in APIs |
+| [web/src/ui/](web/src/ui/) | Editor, language picker, model setup, appearance and translation history |
+| [web/styles/](web/styles/) and [web/assets/](web/assets/) | Stylesheets and icons. [index.html](web/index.html) defines the stylesheet order |
+| [tests/](tests/) | Language, routing and HTTP tests |
+| [docs/](docs/) | [Chinese user guide](docs/使用说明.md) and screenshots |
+
+To follow a batch through the app, start with `processJob` in [worker.js](web/src/worker.js). It calls `translate` in [policy.js](web/src/translation/policy.js) for each segment. The `plan` function determines which engines to try and in what order.
+
+## Tests and formatting
+
+Run `npm test` in the project root with Node.js 20 or later and Python 3.9 or later. The tests use simulated Chrome APIs, a temporary key and a random loopback port. They run without downloading models. To run each suite separately, use these commands.
 
 ```sh
-node --test tests/routing.test.cjs
+node --test tests/routing.test.js
+python3 -m unittest discover -s tests -v
 ```
+
+For development, use Prettier for the web files and Ruff for Python. Install [uv](https://docs.astral.sh/uv/) and run the commands below. `npm ci` installs Prettier. The first run of `uvx` downloads Ruff.
+
+```sh
+npm ci
+npm run format:check
+npm run format
+```
+
+## License
+
+NanoTranslate source code is available under the [MIT License](LICENSE). © 2026 zorrolab. The repository does not include Chrome, its models or its language packs.

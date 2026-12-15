@@ -1,0 +1,141 @@
+.activity {
+  margin-top: 30px;
+  min-height: 68px;
+}
+.activity .rowhead {
+  gap: 14px;
+  padding: 0 1px 8px;
+}
+#historyToggle {
+  gap: 10px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: none;
+}
+#historyToggle .i-history {
+  color: var(--secondary);
+  height: 19px;
+  width: 19px;
+}
+#historyToggle .i-down {
+  width: 15px;
+  color: var(--mute);
+  transition: transform 0.2s;
+}
+#historyToggle[aria-expanded='false'] .i-down {
+  transform: rotate(-90deg);
+}
+#historyToggle:disabled .i-down,
+#historyToggle:disabled #count {
+  display: none;
+}
+#count,
+#blank,
+#discard {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--mute);
+  font-weight: 400;
+}
+#blank {
+  margin-right: auto;
+}
+#discard {
+  margin-right: -10px;
+}
+#discard .icon {
+  width: 16px;
+  height: 16px;
+}
+#records {
+  overflow: auto;
+  max-height: 192px;
+  scrollbar-width: thin;
+}
+.record {
+  display: grid;
+  grid-template-columns: 105px 110px minmax(150px, 1.15fr) minmax(130px, 1fr) 92px;
+  gap: 16px;
+  align-items: center;
+  height: 48px;
+  padding: 0 4px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+.record > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.record time,
+.record small,
+.record .via {
+  font-size: 13px;
+  color: var(--mute);
+}
+.record small {
+  text-align: right;
+  color: var(--secondary);
+}
+.record strong {
+  color: var(--secondary);
+  font-weight: 480;
+}
+.record.fail strong {
+  color: var(--alert);
+}
+.record .service {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.record .service .icon {
+  color: var(--mute);
+  width: 16px;
+  height: 16px;
+}
+.record .service .i-spark {
+  stroke-width: 1;
+  fill: currentColor;
+}
+.record:hover {
+  background: color-mix(in srgb, var(--surface) 56%, transparent);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 25px;
+  color: var(--mute);
+  gap: 8px;
+  font-size: 13px;
+}
+footer .icon {
+  height: 16px;
+  width: 16px;
+  margin-right: 8px;
+}
+footer .plain {
+  margin-right: -10px;
+  color: var(--mute);
+  gap: 4px;
+}
+footer .i-corner {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+.alert {
+  gap: 12px;
+  margin: 18px 0 0;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 12px 18px;
+}
+.alert span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}

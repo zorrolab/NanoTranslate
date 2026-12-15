@@ -1,0 +1,292 @@
+dialog,
+.mini {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow:
+    0 18px 70px #0715181c,
+    0 4px 16px #0715180c;
+}
+dialog {
+  padding: 26px 28px;
+  max-height: calc(100dvh - 48px);
+  width: min(478px, 100% - 32px);
+  margin: auto;
+}
+dialog::backdrop {
+  background: rgb(8 13 14/0.46);
+}
+dialog h2 {
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+dialog h2 .icon {
+  height: 21px;
+  width: 21px;
+  color: var(--brand);
+}
+dialog .rowhead {
+  margin: -4px -8px 22px 0;
+}
+dialog h3 {
+  margin: 24px 0 8px;
+  font-weight: 590;
+  font-size: 15px;
+}
+dialog p,
+ol {
+  margin: 8px 0;
+  color: var(--secondary);
+  line-height: 1.75;
+  font-size: 14px;
+}
+ol {
+  padding-left: 22px;
+}
+ol li + li {
+  margin-top: 8px;
+}
+.stack {
+  display: grid;
+  gap: 9px;
+  font-weight: 520;
+}
+.stack select,
+.pair select,
+.address input {
+  font-weight: 400;
+  background: var(--ground);
+}
+.address,
+.helpLinks,
+.pair,
+.infoLine {
+  gap: 10px;
+  margin-top: 16px;
+}
+.helpLinks {
+  flex-wrap: wrap;
+}
+.infoLine {
+  padding: 12px 0;
+  margin-top: 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 510;
+}
+.infoLine span {
+  margin-left: auto;
+  color: var(--secondary);
+  font-weight: 400;
+  text-align: right;
+}
+.address input,
+.pair .select-field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.select-field {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.select-field select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding-inline: 14px 38px;
+  text-overflow: ellipsis;
+}
+.select-field .i-down {
+  position: absolute;
+  pointer-events: none;
+  inset-block: 0;
+  margin-block: auto;
+  inset-inline-end: 11px;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+  color: var(--secondary);
+  transition:
+    transform 0.18s,
+    color 0.15s;
+}
+.select-field select:disabled + .i-down {
+  opacity: 0.55;
+}
+.select-field select:open + .i-down {
+  color: var(--brand);
+  transform: rotate(180deg);
+}
+@media (max-width: 408px) {
+  .pair {
+    gap: 6px;
+  }
+  .pair .select-field select {
+    padding-inline: 10px 30px;
+    font-size: 13px;
+  }
+  .pair .i-down {
+    inset-inline-end: 7px;
+  }
+}
+@media (max-width: 365px) {
+  .pair {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pair .select-field {
+    width: 100%;
+    flex: auto;
+  }
+  .pair #swap {
+    rotate: 90deg;
+  }
+}
+@media (forced-colors: active) {
+  .select-field select {
+    appearance: auto;
+    padding-inline-end: 0;
+  }
+  .select-field .i-down {
+    display: none;
+  }
+}
+#copied,
+#pack,
+#addressHint {
+  font-size: 13px;
+  color: var(--mute);
+}
+#prepare {
+  margin-top: 12px;
+}
+#progress {
+  width: 100%;
+  accent-color: var(--brand);
+}
+#toast {
+  position: fixed;
+  inset: auto 16px 30px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  background: var(--ink);
+  color: var(--surface);
+  margin: auto;
+  padding: 11px 19px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.mini {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 10px;
+  border-radius: 15px;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+#picker {
+  width: min(305px, 100% - 28px);
+}
+.search {
+  gap: 5px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: var(--ground);
+  color: var(--mute);
+  border: 1px solid var(--line);
+}
+.search .icon {
+  width: 17px;
+}
+#search {
+  background: transparent;
+  padding: 0 4px;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+}
+#search::placeholder {
+  color: var(--mute);
+}
+#matches {
+  margin-top: 8px;
+  max-height: min(310px, 48dvh);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#matches [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  min-height: 40px;
+}
+#matches .key {
+  font-size: 12px;
+  color: var(--mute);
+  margin-left: auto;
+}
+#matches [aria-selected='true'] {
+  color: var(--brand);
+  font-weight: 600;
+}
+#matches [role='option']:hover,
+#matches .highlight {
+  background: var(--hover);
+}
+#matches .icon {
+  width: 16px;
+  height: 16px;
+}
+#noMatch {
+  padding: 16px 8px;
+  color: var(--mute);
+  text-align: center;
+}
+#fonts {
+  width: 210px;
+  padding: 16px;
+}
+#fonts h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.steps button {
+  height: 34px;
+  width: 38px;
+  padding: 0;
+}
+.steps .icon {
+  height: 15px;
+}
+#defaultFont {
+  font-size: 13px;
+  margin-top: 12px;
+  background: var(--ground);
+  width: 100%;
+}
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+dialog[open],
+.mini:popover-open,
+#toast:not([hidden]),
+#translated:not([hidden]) {
+  animation: show 0.15s ease-out;
+}
